@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annual report Q&amp;A</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="work">
+    <header>
+      <h1>Annual report Q&amp;A</h1>
+      <p>Answers come only from the report you choose, with every source line shown.</p>
+    </header>
+
+    <section class="report" aria-label="Report">
+      <div class="field">
+        <label for="report">Report</label>
+        <select id="report"></select>
+      </div>
+      <label class="upload" for="file">Add a PDF</label>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+      <p id="report-status" role="status"></p>
+    </section>
+
+    <form id="ask">
+      <label for="question">Question</label>
+      <textarea id="question" rows="2" minlength="3" maxlength="1000" required
+        placeholder="What was total revenue, and how did it change from last year?"></textarea>
+      <button type="submit">Ask</button>
+    </form>
+
+    <main id="answers" aria-live="polite"></main>
+
+    <footer>Answered by {{ provider }}, model {{ model }}. Change it in the .env file.</footer>
+  </div>
+
+  <aside aria-label="Source page">
+    <div id="page-bar" hidden>
+      <button type="button" id="previous" aria-label="Previous page">&lsaquo;</button>
+      <span id="page-label"></span>
+      <button type="button" id="next" aria-label="Next page">&rsaquo;</button>
+    </div>
+    <img id="page-image" alt="" hidden>
+    <p id="page-empty">Choose a source under an answer to see it highlighted on its page.</p>
+  </aside>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
