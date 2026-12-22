@@ -1,0 +1,25 @@
+[project]
+name = "annual-report-qa"
+version = "1.0.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "RUF001",  # typographic characters in patterns are intentional: PDFs contain them
+    "RUF002",
+    "RUF003",
+    "ISC004",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"evaluation/*" = ["E402"]
+"annual_report_qa/extraction/tables.py" = ["SIM102"]
